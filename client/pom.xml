@@ -51,6 +51,13 @@
       <artifactId>dropwizard-testing</artifactId>
       <version>${dropwizard.version}</version>
       <scope>test</scope>
+      <exclusions>
+        <!-- With JUnit 5 on the classpath surefire silently skips the JUnit 4 tests -->
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>junit-jupiter</artifactId>
+        </exclusion>
+      </exclusions>
    </dependency>
     <dependency>
       <groupId>au.org.ala.ws</groupId>
